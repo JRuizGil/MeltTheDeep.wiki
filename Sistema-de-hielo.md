@@ -13,6 +13,8 @@ Cada módulo guarda su hielo como un campo de densidad en la CPU: un `NativeArra
 | Memoria del campo | unos 105 KB |
 | Chunks por módulo | 4×2×4 (la segunda capa en vertical solo cubre media altura) |
 
+El tamaño del vóxel está decidido en 0,25 m. Lo comparé con valores entre 0,125 y 0,5 m: por debajo de 0,2 m el número de puntos se dispara (cada vez que divido el vóxel a la mitad hay 8 veces más), y por encima de 0,33 m un túnel de 2 m queda con muy pocos vóxeles de ancho y el chorro funde a escalones. Con 0,25 m un chunk de 16 vóxeles mide 4 m exactos. El resto de cifras de la tabla siguen siendo valores iniciales.
+
 A la densidad se suma un `ushort` por punto con el id de la región de cueva a la que pertenece. Vale 0 en el hielo macizo y no cuesta casi nada: unos 211 KB más por módulo.
 
 ### Por qué en la CPU
