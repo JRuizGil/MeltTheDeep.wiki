@@ -1,0 +1,26 @@
+**[[Inicio|Home]]**
+
+**Diseño**
+
+- [[Concepto e historia|Concepto-e-historia]]
+- [[Mecánicas]]
+- [[Cuevas y minerales|Cuevas-y-minerales]]
+- [[El fósil|El-fósil]]
+- [[Progresión y economía|Progresión-y-economía]]
+- [[Interfaz, arte y sonido|Interfaz-arte-y-sonido]]
+- [[Alcance y riesgos|Alcance-y-riesgos]]
+
+**Técnico**
+
+- [[Arquitectura]]
+- [[Sistema de hielo|Sistema-de-hielo]]
+- [[Generación de cuevas|Generación-de-cuevas]]
+- [[Bolitas y pistola|Bolitas-y-pistola]]
+- [[Montaje del fósil|Montaje-del-fósil]]
+- [[Sonido con FMOD|Sonido-con-FMOD]]
+- [[Guardado, rendimiento y pruebas|Guardado-rendimiento-y-pruebas]]
+
+**Seguimiento**
+
+- [[Planificación]]
+- [[Uso de IA|Uso-de-IA]]
