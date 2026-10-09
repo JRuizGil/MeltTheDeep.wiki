@@ -13,6 +13,21 @@
 
 El PC de clase es el punto de referencia para todo: si una medida sale bien en mi ordenador y mal en el del aula, vale la del aula.
 
+### Versión web (propuesta, pendiente de confirmar con los profesores)
+
+Si los profesores dan el visto bueno, saco también una build para navegador con la plataforma Web de Unity 6 (WebGL 2, y WebGPU si está lo bastante estable), publicada en itch.io o en GitHub Pages. Tiene limitaciones que afectan justo a los sistemas más pesados del juego:
+
+| Tema | Qué cambia en la web | Qué haría |
+| --- | --- | --- |
+| Hilos | El código C# no se reparte entre varios hilos como en PC, así que los jobs de las cuevas y del remallado van más despacio | Medir la generación de cuevas en la build web desde el principio, porque es mi objetivo de optimización, y bajar la resolución o generar por partes si no llega |
+| Memoria | El navegador da menos memoria que un PC | Cargar un módulo cada vez y vigilar el tamaño del campo de densidad |
+| Física | Cientos de bolitas cuestan más | Bajar el tope de bolitas activas solo en la versión web |
+| Sonido | FMOD tiene soporte para web, pero el navegador no deja sonar nada hasta que el jugador hace clic | Pantalla de inicio con un botón de jugar |
+| Descarga | La build tiene que bajarse entera antes de jugar | Texturas comprimidas y bancos de FMOD ligeros |
+| Guardado | No hay disco: se guarda en el almacenamiento del navegador | Mismo formato de guardado, con un tope de tamaño |
+
+La versión de PC no se toca por esto: la web sale del mismo proyecto con ajustes de calidad propios.
+
 ## Herramientas
 
 | Herramienta | Para qué la uso |

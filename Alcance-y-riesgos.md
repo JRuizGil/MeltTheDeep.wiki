@@ -25,6 +25,16 @@ Esto queda fuera:
 
 Lo que dejo fuera lo dejo documentado, para que el diseño completo se entienda aunque el slice no lo alcance. Las fechas de cada bloque están en [[Planificación]].
 
+## Propuesta: versión jugable en el navegador
+
+*Pendiente de confirmar con los profesores.*
+
+Me gustaría publicar también una versión del juego que se pueda jugar en el navegador, sin instalar nada, como se está empezando a hacer con otros juegos 3D. Así cualquiera podría probarlo con un enlace, y también me serviría para enseñar el proyecto en la defensa y en el portafolio.
+
+La versión principal seguiría siendo la de PC con Windows, que es la que entrego y la que mido en el ordenador de clase. La versión web sería un segundo objetivo, con el mismo contenido del vertical slice y la calidad gráfica rebajada si hace falta. Antes de comprometerme quiero confirmar con los profesores que encaja en la asignatura y que no resta tiempo a la entrega principal.
+
+Los detalles técnicos y sus riesgos están en [[Arquitectura]].
+
 ## Riesgos de diseño
 
 Son los puntos donde el juego puede salir aburrido o roto aunque el código funcione. Los tengo anotados desde ahora para no descubrirlos en junio.
