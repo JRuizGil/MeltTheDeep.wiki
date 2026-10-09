@@ -32,7 +32,7 @@ La versión de PC no se toca por esto: la web sale del mismo proyecto con ajuste
 
 | Herramienta | Para qué la uso |
 | --- | --- |
-| Unity 6 LTS | Motor del juego |
+| Unity 6 LTS (6000.3.23f1) | Motor del juego |
 | URP y Shader Graph | Render y shaders del hielo, el agua, las grietas y las siluetas |
 | Input System | Controles de la pistola, el movimiento y el taller |
 | Job System, Burst, Collections y Mathematics | Campo de densidad, mallado y generación de cuevas |

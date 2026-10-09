@@ -17,7 +17,7 @@ Dentro del hielo hay cuevas que cambian en cada partida. En sus paredes crecen v
 | | |
 | --- | --- |
 | Género | Incremental 3D de derretir, recoger y explorar |
-| Motor y lenguaje | Unity 6 LTS (URP) · C# |
+| Motor y lenguaje | Unity 6 LTS (6000.3.23f1, URP) · C# |
 | Sonido | FMOD Studio |
 | Plataforma | PC (Windows) |
 | Cámara | Primera persona |
