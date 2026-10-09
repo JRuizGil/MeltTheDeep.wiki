@@ -1,5 +1,7 @@
 # Concepto e historia
 
+*GDD · Documento de diseño*
+
 ## Concepto
 
 Melt the Deep es un incremental en 3D en primera persona cuyo objetivo es derretir por completo una piscina congelada. Bajo al hielo con una pistola de agua, fundo lo que tengo delante, aspiro el agua que queda y subo a venderla para mejorar el equipo. La progresión se nota al jugar: lo que al principio me cuesta un viaje entero, más adelante se deshace en segundos. A cambio, el hielo de abajo es cada vez más duro.

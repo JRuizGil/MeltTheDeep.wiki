@@ -1,5 +1,7 @@
 # Alcance y riesgos
 
+*GDD · Documento de diseño*
+
 ## Qué entrego
 
 La entrega final es un vertical slice con los dos primeros módulos de la piscina y el ciclo completo funcionando: bajar en el ascensor, fundir, aspirar, subir, vender y comprar. Prefiero pocos módulos bien cerrados a muchos a medias, y por eso los diez primeros minutos son lo que más pulo. Si alguien juega solo ese rato, tiene que ver el juego entero en pequeño.

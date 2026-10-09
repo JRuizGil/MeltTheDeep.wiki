@@ -1,5 +1,7 @@
 # Montaje del fósil
 
+*TDD · Documento técnico*
+
 ## Origen de la mecánica
 
 El diseño de coger, girar, voltear y encajar viene de mi segunda propuesta, Piece by Piece. Es solo el diseño: el código lo he escrito de nuevo para este proyecto. Cómo se vive la mecánica desde el lado del jugador está en [[El fósil|El-fósil]]; esta página cuenta cómo funciona por dentro.

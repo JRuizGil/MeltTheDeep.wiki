@@ -1,5 +1,7 @@
 # Arquitectura
 
+*TDD · Documento técnico*
+
 ## Plataforma y objetivo
 
 | Aspecto | Objetivo |

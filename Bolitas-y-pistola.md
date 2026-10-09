@@ -1,5 +1,7 @@
 # Bolitas y pistola
 
+*TDD · Documento técnico*
+
 ## Las bolitas de agua
 
 El agua no es un fluido: son esferas con física que se fusionan por niveles, como las frutas de Suika Game. Cada nivel tiene el doble de litros que el anterior y un azul más oscuro.

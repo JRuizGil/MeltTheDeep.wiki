@@ -1,5 +1,7 @@
 # Interfaz, arte y sonido
 
+*GDD · Documento de diseño*
+
 ## Interfaz y controles
 
 La cámara es en primera persona.

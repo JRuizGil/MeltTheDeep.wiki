@@ -1,5 +1,7 @@
 # Mecánicas
 
+*GDD · Documento de diseño*
+
 ## Bucle de juego
 
 ```mermaid

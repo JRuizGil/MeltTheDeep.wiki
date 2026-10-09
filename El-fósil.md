@@ -1,5 +1,7 @@
 # El fósil
 
+*GDD · Documento de diseño*
+
 ## Qué es
 
 Repartidos por toda la piscina están los huesos de un plesiosaurio, un reptil marino de cuello largo y cuatro aletas. Lo elegí en lugar de un dinosaurio terrestre porque encaja con un juego que pasa entero dentro del agua. Los huesos están siempre en el mismo sitio en todas las partidas. Unos están congelados en el hielo y otros en cámaras de las cuevas que el generador siempre deja conectadas.

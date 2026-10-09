@@ -1,5 +1,7 @@
 # Progresión y economía
 
+*GDD · Documento de diseño*
+
 ## Recursos
 
 | Recurso | De dónde sale | Para qué |

@@ -1,5 +1,7 @@
 # Sonido con FMOD
 
+*TDD · Documento técnico*
+
 ## Cómo se organiza
 
 Uso FMOD Studio con su integración para Unity. El proyecto de FMOD vive en la carpeta `FMOD/` en la raíz del repositorio, fuera de `Assets`. Los bancos que genera se compilan en la carpeta que configura la integración y se guardan con Git LFS (`*.bank`), igual que el resto de binarios pesados. La idea general del sonido del juego está en [[Interfaz, arte y sonido|Interfaz-arte-y-sonido]]; aquí describo lo técnico.

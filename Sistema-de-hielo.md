@@ -1,5 +1,7 @@
 # Sistema de hielo
 
+*TDD · Documento técnico*
+
 ## El campo de densidad
 
 Cada módulo guarda su hielo como un campo de densidad en la CPU: un `NativeArray<byte>` donde 0 es vacío y 255 es sólido. La superficie del hielo está en 128, el punto medio. Todo lo que está por encima cuenta como hielo y todo lo que está por debajo como aire o agua.

@@ -37,7 +37,9 @@ Además de eso, el proyecto gana tres sistemas nuevos:
 
 ## Índice
 
-Diseño
+La wiki tiene dos documentos. El GDD recoge el diseño del juego: qué es, cómo se juega y cómo progresa. El TDD explica cómo lo construyo: arquitectura, algoritmos, rendimiento y pruebas. Cada página indica arriba a cuál de los dos pertenece.
+
+### GDD · Documento de diseño
 
 - [[Concepto e historia|Concepto-e-historia]]
 - [[Mecánicas]]
@@ -47,7 +49,7 @@ Diseño
 - [[Interfaz, arte y sonido|Interfaz-arte-y-sonido]]
 - [[Alcance y riesgos|Alcance-y-riesgos]]
 
-Técnico
+### TDD · Documento técnico
 
 - [[Arquitectura]]
 - [[Sistema de hielo|Sistema-de-hielo]]
@@ -57,7 +59,7 @@ Técnico
 - [[Sonido con FMOD|Sonido-con-FMOD]]
 - [[Guardado, rendimiento y pruebas|Guardado-rendimiento-y-pruebas]]
 
-Seguimiento
+### Seguimiento
 
 - [[Planificación]]
 - [[Uso de IA|Uso-de-IA]]

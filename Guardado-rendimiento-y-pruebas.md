@@ -1,5 +1,7 @@
 # Guardado, rendimiento y pruebas
 
+*TDD · Documento técnico*
+
 ## Guardado
 
 La partida se guarda cada vez que subo a la superficie. Elegí ese momento porque no hay bolitas activas que guardar, y así no tengo que serializar cientos de cuerpos con física.

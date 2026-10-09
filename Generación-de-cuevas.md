@@ -1,5 +1,7 @@
 # Generación de cuevas
 
+*TDD · Documento técnico*
+
 Este algoritmo es mi punto de partida. Lo estoy estudiando todavía, y esta página cambiará cuando decida cómo lo hago.
 
 ## Cuándo se genera

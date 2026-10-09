@@ -1,5 +1,7 @@
 # Cuevas y minerales
 
+*GDD · Documento de diseño*
+
 ## Las cuevas
 
 Cada partida empieza con una red de cuevas distinta dentro del hielo. Se genera antes de jugar, mientras carga el módulo, a partir de una semilla que se guarda con la partida. Con la misma semilla siempre salen las mismas cuevas, lo que me sirve para probar y para repetir un caso concreto cuando algo falla.

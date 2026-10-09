@@ -1,6 +1,6 @@
 **[[Inicio|Home]]**
 
-**Diseño**
+**GDD · Documento de diseño**
 
 - [[Concepto e historia|Concepto-e-historia]]
 - [[Mecánicas]]
@@ -10,7 +10,7 @@
 - [[Interfaz, arte y sonido|Interfaz-arte-y-sonido]]
 - [[Alcance y riesgos|Alcance-y-riesgos]]
 
-**Técnico**
+**TDD · Documento técnico**
 
 - [[Arquitectura]]
 - [[Sistema de hielo|Sistema-de-hielo]]
