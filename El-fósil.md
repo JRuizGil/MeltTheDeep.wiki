@@ -4,7 +4,7 @@
 
 Repartidos por toda la piscina están los huesos de un plesiosaurio, un reptil marino de cuello largo y cuatro aletas. Lo elegí en lugar de un dinosaurio terrestre porque encaja con un juego que pasa entero dentro del agua. Los huesos están siempre en el mismo sitio en todas las partidas. Unos están congelados en el hielo y otros en cámaras de las cuevas que el generador siempre deja conectadas.
 
-El fósil es una colección aparte. El objetivo principal y el final del juego siguen siendo los peces del catálogo de especies. El esqueleto es la recompensa para quien explora: no hace falta para terminar, pero cada hueso montado da una ventaja y completarlo da la mayor recompensa del juego.
+El fósil es una colección aparte. El objetivo principal y el final del juego siguen siendo los peces del catálogo de especies. El esqueleto es la recompensa para quien explora: no hace falta para terminar, pero completarlo desbloquea una mejora secreta de la pistola.
 
 ## Encontrar y subir los huesos
 
@@ -19,20 +19,27 @@ En la superficie, al lado de la tienda, hay un taller de paleontología con un a
 3. Lo acerco a su sitio en el armazón. Si la posición, el giro y la cara son correctos, aparece su silueta y al soltarlo encaja.
 4. Si no es su sitio o está mal girado, resbala y vuelve a la mesa con un sonido seco. No pierdo nada; solo tengo que volver a intentarlo.
 
-Voltear importa porque muchos huesos tienen pareja. La aleta delantera izquierda y la derecha tienen la misma forma pero son simétricas, y lo mismo pasa con las costillas. Una aleta derecha colocada boca abajo en el lado izquierdo no encaja. Para montarla tengo que fijarme en la forma, no solo en el tamaño.
+Voltear importa porque las aletas van por parejas. La aleta delantera izquierda y la derecha tienen la misma forma pero son simétricas, y lo mismo pasa con las traseras. Una aleta derecha puesta boca abajo en el lado izquierdo no encaja, así que tengo que fijarme en la forma y no solo en el tamaño.
 
-El armazón no enseña de antemano qué hueco es de cada hueso. Las vértebras se distinguen por el tamaño y la curva, y el cráneo y la cadera son obvios. Es un puzzle corto que cambia el ritmo después de cada viaje.
+El armazón no enseña de antemano qué hueco es de cada hueso. El cráneo, el cuello y la cadera se reconocen enseguida; lo que cuesta son las cuatro aletas. Es un puzzle corto que cambia el ritmo después de cada viaje.
 
-## Recompensas
+## Los huesos
 
-| Cuándo | Recompensa |
+El esqueleto tiene 8 piezas, repartidas por los módulos de la piscina:
+
+| Pieza | Pareja |
 | --- | --- |
-| Cada hueso montado | El agua se vende un 2 % más cara, de forma permanente |
-| Cada grupo completo (cráneo y cuello, aletas, columna, costillas, cola) | Un descuento en un tipo de mejora |
-| Esqueleto completo | Una mejora única para la pistola y el fósil expuesto en la superficie como pieza de museo |
+| Cráneo | No |
+| Cuello | No |
+| Tronco, con las costillas | No |
+| Cadera y cola | No |
+| Aleta delantera izquierda | Sí, con la derecha |
+| Aleta delantera derecha | Sí, con la izquierda |
+| Aleta trasera izquierda | Sí, con la derecha |
+| Aleta trasera derecha | Sí, con la izquierda |
 
-## Cuántos huesos hay
+En el vertical slice solo existen los dos primeros módulos, así que las 8 piezas están repartidas entre ellos para que se pueda montar el esqueleto entero.
 
-El esqueleto completo tiene 24 huesos repartidos por todos los módulos. En el vertical slice, que solo llega a los dos primeros módulos, hay 8: el cráneo, tres vértebras del cuello, las dos aletas delanteras y dos costillas. Con esos 8 se puede probar toda la mecánica, simetría incluida.
+## Recompensa
 
-Los porcentajes y el número de huesos son valores iniciales y los ajusto con la hoja de balance.
+Completar el esqueleto desbloquea una mejora secreta de la pistola, que no aparece en la tienda hasta ese momento. Todavía tengo que decidir qué mejora es. El fósil terminado se queda expuesto en el taller.

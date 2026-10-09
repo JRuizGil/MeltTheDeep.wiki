@@ -7,7 +7,7 @@
 | Agua | Las bolitas que aspiro y vacío en la superficie | Es la moneda principal. Aspirar siempre da algo |
 | Minerales | Las vetas de las cuevas | Material que piden las mejoras a partir de cierto nivel |
 | Especies | Los peces congelados | Avanzan la historia y llevan al final. No se gastan |
-| Huesos | Repartidos por la piscina | Se montan en el fósil y dan bonificaciones permanentes |
+| Huesos | Repartidos por la piscina | Se montan en el fósil. Completarlo desbloquea una mejora secreta de la pistola |
 
 ## Curva
 

@@ -16,7 +16,7 @@ Soy un explorador que descubre que la piscina se usó como refugio de especies d
 
 El impacto también removió el subsuelo. Abrió grietas que el hielo cerró por dentro y que ahora son cuevas, arrastró minerales que cristalizaron en sus paredes y desenterró los huesos de un plesiosaurio, un reptil marino de la época de los dinosaurios, que quedaron repartidos por toda la piscina. Entre los minerales hay iridio, el mismo metal que en las rocas reales delata el impacto que acabó con los dinosaurios.
 
-Al fundir el último módulo subo con el ADN de todas las especies a la superficie y una escena corta muestra la repoblación. El fósil no es necesario para terminar, pero montarlo entero da una recompensa grande y deja una pieza de museo en la superficie.
+Al fundir el último módulo subo con el ADN de todas las especies a la superficie y una escena corta muestra la repoblación. El fósil no es necesario para terminar, pero montarlo entero desbloquea una mejora secreta de la pistola y deja el esqueleto expuesto en la superficie.
 
 ## Pilares de diseño
 
