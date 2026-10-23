@@ -28,3 +28,4 @@ Hasta la revisión del 13 de noviembre quedan cinco semanas, así que ese tramo 
 ## Registro de cambios
 
 - 9 de octubre de 2026: me quedo solo con Melt the Deep y lo empiezo de cero con código propio. Añado cuevas pregeneradas, minerales, FMOD y el fósil.
+- 23 de octubre de 2026: termino el campo de densidad de la base: una rejilla con vóxel de 0,25 m y chunks de 16×16×16, con la piscina rellena de hielo. En esta primera versión guardo la densidad en un `float[]` con la superficie en 0,5, y todo el acceso va por métodos, así que pasar más adelante al `NativeArray<byte>` con la superficie en 128 que describo en Sistema de hielo no obliga a tocar el resto del código. Por ahora es C# plano, sin Jobs ni Burst; los añadiré cuando la base funcione y el Profiler lo pida. Falta que el mesh del volumen sea visible, con marching cubes.
