@@ -12,14 +12,14 @@ Una tarea está terminada cuando funciona en el build, cabe en el presupuesto de
 
 | Periodo | Entregables | Hito |
 | --- | --- | --- |
-| Octubre | Proyecto nuevo desde cero. Campo de densidad, marching cubes propio y fundido gradual en `Sandbox_Ice`. Bolitas con pool y fusión en `Sandbox_Water`. Primeras mediciones | |
-| Noviembre (hasta el 13) | Generador de cuevas con tests en `Sandbox_Caves`. Cuevas que se abren al fundirlas. Pistola con los dos modos y tanques en `Game` | AE2: estado del proyecto, 13 de noviembre de 2026 |
-| Diciembre y enero | Minerales (vetas y minado). Bucle de superficie con venta, tienda, mejoras y ascensor. FMOD con los eventos principales | AE3: examen de autoría individual, 15 de enero de 2027 |
-| Febrero y marzo | Taller del fósil. Catálogo de especies. Guardado. Hoja de balance | |
-| Abril y mayo | Arte, sonido final, pulido y optimización con capturas | |
+| Octubre | Proyecto nuevo desde cero. Jugador en primera persona. Campo de densidad con su vista previa | |
+| Noviembre (hasta el 13) | Marching cubes propio con la primera malla del hielo | AE2: estado del proyecto, 13 de noviembre de 2026 |
+| Diciembre y enero | Remallado por chunk y fundido gradual con el chorro. Bolitas con pool y fusión. Generador de cuevas con tests. Pistola con los dos modos y tanques | AE3: examen de autoría individual, 15 de enero de 2027 |
+| Febrero y marzo | Minerales (vetas y minado). Bucle de superficie con venta, tienda, mejoras y ascensor. Taller del fósil y catálogo de especies | |
+| Abril y mayo | FMOD con los eventos principales. Guardado, hoja de balance, arte, pulido y optimización con capturas | |
 | Junio | Vertical slice con dos módulos | AE4: defensa, 4 de junio de 2027 |
 
-Hasta la revisión del 13 de noviembre quedan cinco semanas, así que ese tramo es el más apretado. El alcance de lo que entra en el slice está en [[Alcance y riesgos|Alcance-y-riesgos]], y cada sistema tiene su página técnica empezando por [[Arquitectura]].
+En noviembre rehíce el calendario. Voy algo por detrás de lo que planteé en octubre: el marching cubes me ha llevado más de lo previsto, y el fundido, las bolitas, las cuevas y la pistola pasan a diciembre y enero. No cambio el orden, porque lo más arriesgado, el hielo, sigue siendo lo primero que ataco. El alcance de lo que entra en el slice está en [[Alcance y riesgos|Alcance-y-riesgos]], y cada sistema tiene su página técnica empezando por [[Arquitectura]].
 
 ## Registro de medidas
 
@@ -28,7 +28,28 @@ Hasta la revisión del 13 de noviembre quedan cinco semanas, así que ese tramo 
 ## Registro de cambios
 
 - 9 de octubre de 2026: me quedo solo con Melt the Deep y lo empiezo de cero con código propio. Añado cuevas pregeneradas, minerales, FMOD y el fósil.
+- 16 de octubre de 2026: jugador en primera persona con `CharacterController` y el Input System nuevo, con movimiento, cámara y gravedad. Primera versión de `IceVolume` con la densidad y un gizmo para verla.
 - 23 de octubre de 2026: termino el campo de densidad de la base y ya se ve el volumen en la escena. Es una rejilla con vóxel de 0,25 m y chunks de 16×16×16, con la piscina rellena de hielo. En esta primera versión guardo la densidad en un `float[]` con la superficie en 0,5, y todo el acceso va por métodos, así que pasar más adelante al `NativeArray<byte>` con la superficie en 128 que describo en Sistema de hielo no obliga a tocar el resto del código. Por ahora es C# plano, sin Jobs ni Burst; los añadiré cuando la base funcione y el Profiler lo pida. El volumen tiene un preview de la malla que configuro desde el Inspector y que marca en rojo lo que no es una capa exterior del módulo. Con el tamaño actual la malla entera ocupa 168 KB y se inicializa en 1 ms.
 
   <img src="imagenes/2026-10-23-volumen-preview-1.jpg" width="380" alt="Preview del volumen de hielo en la escena de Unity">
   <img src="imagenes/2026-10-23-volumen-preview-2.jpg" width="380" alt="Preview del volumen con lo que no es capa exterior en rojo">
+- 6 de noviembre de 2026: tengo mi propio marching cubes y por primera vez el hielo sale como malla en la escena, con material, normales suaves y colisión. Las tablas de aristas y triángulos son las de Paul Bourke, adaptadas a mi orden de esquinas, y viven en `MarchingCubesTables`, separadas del mallado, que va en `MarchingCubesMesher`. Por cada cubo leo las 8 esquinas, saco el índice de 0 a 255, interpolo el punto de cada arista activa y monto los triángulos. Cada vértice de arista se calcula una sola vez por cubo y se reutiliza en todos sus triángulos. De momento mallo el volumen entero de golpe; el remallado por chunk es lo siguiente. Ese día también arreglé la gravedad del jugador. Fue un día de muchas pruebas y casi todo lo que falló está en el apartado de abajo.
+
+## Problemas y soluciones
+
+Aquí apunto lo que se me ha atascado y cómo lo he resuelto, para no volver a caer en lo mismo.
+
+### Marching cubes (6 de noviembre de 2026)
+
+- Huecos y triángulos sueltos en la malla. Al pasar la tabla de aristas a C# se me quedó fuera una fila entera: tenía 248 valores en vez de 256, así que a partir de ese punto cada índice leía la entrada de otro caso. Ahora compruebo que las dos tablas tienen 256 casos antes de dar nada por bueno.
+- La malla salía cuatro veces más grande. Interpolaba entre las coordenadas de la rejilla y no entre posiciones reales. Con un vóxel de 0,25 m todo quedaba multiplicado por cuatro. Lo resolví interpolando entre `GetLocalPosition(a)` y `GetLocalPosition(b)`.
+- El hielo se veía oscuro, como del revés. La normal sale del gradiente de la densidad, y el gradiente apunta hacia donde hay más hielo, o sea hacia dentro. Basta con usar el gradiente cambiado de signo. También tuve que invertir el orden en que añadía los índices de cada triángulo, porque las caras se veían por detrás.
+- Más de 65.535 vértices. Con el formato de índices por defecto la malla no cabe. Creo la malla con `IndexFormat.UInt32`.
+- El jugador atravesaba el hielo. Creaba una malla nueva en cada remallado con `meshFilter.mesh` y el `MeshCollider` seguía con la anterior. Ahora la malla se crea una vez, se asigna con `sharedMesh`, y en cada remallado pongo el collider a `null` y le vuelvo a dar la malla para que se recalcule.
+- Normales que no cuadraban con los vértices. Las normales iban a una lista estática dentro del mesher que nunca se vaciaba. Ahora las tres listas (vértices, normales y triángulos) son de `IceVolume`, se vacían antes de cada `Build` y se pasan como parámetro.
+- El mesher dependía de un singleton. `InterpolateEdge` sacaba el volumen de `IceVolume.Instance`. Ahora recibe el volumen como parámetro, y el mesher no tiene estado global, que es lo que necesito cuando haya varios chunks.
+- La esfera de prueba quedaba abierta. El relleno en esfera tocaba los bordes del volumen y la malla salía cortada. Le resto dos vóxeles al radio y queda cerrada.
+
+### Jugador (6 de noviembre de 2026)
+
+- La caída era demasiado rápida y cada vez peor. Multiplicaba todo el vector de movimiento por la velocidad, también la parte vertical, y la gravedad se seguía acumulando con el jugador en el suelo. Ahora la velocidad solo afecta a X y Z, y al tocar el suelo dejo la velocidad vertical en -2 para que se quede pegado.

@@ -15,6 +15,7 @@ En este apartado separo lo que he hecho yo de lo que se ha hecho con IA.
 | Código del juego | Sí, desde cero | No |
 | Prototipos del 2 de octubre | No | Sí. Se descartaron y no forman parte del proyecto |
 | Proyectos de Unity, pruebas, vídeos y presentación oral | Sí | No |
+| Modelos 3D del explorador y la pistola, y el rig del explorador | Elijo el estilo y pido los cambios | Sí |
 | README del repositorio y compresión de los vídeos | No | Sí |
 
 ## Lo que he hecho yo
@@ -37,7 +38,8 @@ En este apartado separo lo que he hecho yo de lo que se ha hecho con IA.
 2. Propuestas de opciones de diseño, entre las que elijo yo.
 3. Propuestas de detalle técnico, como algoritmos y valores iniciales, que reviso y cambio cuando no coinciden con lo que quiero hacer.
 4. Los dos prototipos del 2 de octubre, programados para comprobar rápido que las mecánicas funcionaban. Ese código no forma parte del proyecto.
-5. Tareas de apoyo: el README del repositorio y la compresión de los vídeos de los prototipos.
+5. Los modelos 3D del explorador y de la pistola y el rig del explorador. Yo decido el estilo, reviso cada versión y pido los cambios.
+6. Tareas de apoyo: el README del repositorio y la compresión de los vídeos de los prototipos.
 
 ## Código
 
