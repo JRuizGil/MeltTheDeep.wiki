@@ -35,6 +35,9 @@ En noviembre rehíce el calendario. Voy algo por detrás de lo que planteé en o
   <img src="imagenes/2026-10-23-volumen-preview-2.jpg" width="380" alt="Preview del volumen con lo que no es capa exterior en rojo">
 - 6 de noviembre de 2026: tengo mi propio marching cubes y por primera vez el hielo sale como malla en la escena, con material, normales suaves y colisión. Las tablas de aristas y triángulos son las de Paul Bourke, adaptadas a mi orden de esquinas, y viven en `MarchingCubesTables`, separadas del mallado, que va en `MarchingCubesMesher`. Por cada cubo leo las 8 esquinas, saco el índice de 0 a 255, interpolo el punto de cada arista activa y monto los triángulos. Cada vértice de arista se calcula una sola vez por cubo y se reutiliza en todos sus triángulos. De momento mallo el volumen entero de golpe; el remallado por chunk es lo siguiente. Ese día también arreglé la gravedad del jugador. Fue un día de muchas pruebas y casi todo lo que falló está en el apartado de abajo.
 
+  <img src="imagenes/2026-11-06-densidad-gizmos.jpg" width="380" alt="Puntos de densidad de la piscina y de la esfera de prueba dibujados con gizmos (rejilla de 41×25×41, 42.025 puntos)">
+  <img src="imagenes/2026-11-06-malla-hielo.jpg" width="380" alt="Malla del hielo generada con marching cubes, en alambre en la escena y con material en la vista de juego">
+
 ## Problemas y soluciones
 
 Aquí apunto lo que se me ha atascado y cómo lo he resuelto, para no volver a caer en lo mismo.
