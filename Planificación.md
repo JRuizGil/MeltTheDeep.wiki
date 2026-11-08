@@ -43,6 +43,10 @@ En noviembre rehíce el calendario. Voy algo por detrás de lo que planteé en o
   <img src="imagenes/2026-11-08-cubo-esquina-triangulo.jpg" width="250" alt="Triángulo generado por marching cubes con una sola esquina dentro del hielo">
   <img src="imagenes/2026-11-08-cubo-dos-esquinas.jpg" width="380" alt="Dos esquinas contiguas en rojo y el cuadrilátero de dos triángulos que generan">
 
+  Con las ocho esquinas dentro no sale malla, como debe ser. La piscina completa da 13.256 triángulos y 39.768 vértices, tres por triángulo porque todavía no comparto vértices. Desde dentro del volumen la malla no se ve, así que el orden de los triángulos está bien, y el jugador camina sobre el hielo sin hundirse. En el Profiler el frame tarda 1,38 ms de CPU, de los que mis scripts son 0,048 ms, y no hay ninguna reserva de memoria del recolector por frame.
+
+  <img src="imagenes/2026-11-08-profiler-gc.jpg" width="600" alt="Profiler de Unity con 1,38 ms de CPU por frame y sin reservas de GC en el frame">
+
 ## Problemas y soluciones
 
 Aquí apunto lo que se me ha atascado y cómo lo he resuelto, para no volver a caer en lo mismo.
