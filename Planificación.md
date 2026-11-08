@@ -37,10 +37,11 @@ En noviembre rehíce el calendario. Voy algo por detrás de lo que planteé en o
 
   <img src="imagenes/2026-11-06-densidad-gizmos.jpg" width="380" alt="Puntos de densidad de la piscina y de la esfera de prueba dibujados con gizmos (rejilla de 41×25×41, 42.025 puntos)">
   <img src="imagenes/2026-11-06-malla-hielo.jpg" width="380" alt="Malla del hielo generada con marching cubes, en alambre en la escena y con material en la vista de juego">
-- 8 de noviembre de 2026: pruebo el marching cubes con un volumen de un solo cubo (2×2×2 puntos). Añadí a `IceVolume` tres entradas de menú contextual para lanzar los casos desde el Inspector: una esquina, dos esquinas contiguas y las ocho. Con solo la esquina (0,0,0) dentro del hielo sale un único triángulo que corta esa esquina, que es justo lo que tiene que pasar. En la primera captura se ve la esquina en rojo y el resto en azul; en la segunda, el triángulo sin los gizmos.
+- 8 de noviembre de 2026: pruebo el marching cubes con un volumen de un solo cubo (2×2×2 puntos). Añadí a `IceVolume` tres entradas de menú contextual para lanzar los casos desde el Inspector: una esquina, dos esquinas contiguas y las ocho. Con solo la esquina (0,0,0) dentro del hielo sale un único triángulo que corta esa esquina, que es justo lo que tiene que pasar. Con dos esquinas contiguas sale un cuadrilátero de dos triángulos. En la primera captura se ve la esquina en rojo y el resto en azul; en la segunda, el triángulo sin los gizmos; en la tercera, el caso de dos esquinas, con un duplicado del volumen a la derecha donde el cuadrilátero se ve sin gizmos encima.
 
   <img src="imagenes/2026-11-08-cubo-esquina-gizmos.jpg" width="380" alt="Volumen de un cubo con la esquina (0,0,0) en rojo y las demás en azul">
   <img src="imagenes/2026-11-08-cubo-esquina-triangulo.jpg" width="250" alt="Triángulo generado por marching cubes con una sola esquina dentro del hielo">
+  <img src="imagenes/2026-11-08-cubo-dos-esquinas.jpg" width="380" alt="Dos esquinas contiguas en rojo y el cuadrilátero de dos triángulos que generan">
 
 ## Problemas y soluciones
 
