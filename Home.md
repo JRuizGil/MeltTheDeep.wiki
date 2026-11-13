@@ -62,4 +62,5 @@ La wiki tiene dos documentos. El GDD recoge el diseño del juego: qué es, cómo
 ### Seguimiento
 
 - [[Planificación]]
+- [[Entrega AE2|Entrega-AE2]]
 - [[Uso de IA|Uso-de-IA]]
