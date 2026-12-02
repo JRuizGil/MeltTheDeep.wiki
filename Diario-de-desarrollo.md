@@ -2,7 +2,7 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
-## 2 de diciembre de 2026 · Hielo partido en chunks
+## 27 de noviembre de 2026 · Hielo partido en chunks
 
 Antes, fundir un punto recalculaba la malla entera. Ahora el volumen está partido en chunks de 16×16×16 cubos y solo se rehace el que cambia. Con 40×24×40 cubos salen 3×2×3 = 18 chunks (`Mathf.CeilToInt(cubos / 16)` por eje).
 
@@ -10,14 +10,14 @@ Los puntos de la frontera no se duplican: el punto 16 lo leen el chunk 0 y el ch
 
 Los chunks marcados van a una cola FIFO con una bandera `IsQueued`, así un chunk que recibe diez cambios se rehace una sola vez. Cada frame se rehacen como mucho 2 chunks, en orden de llegada, salvo al arrancar, que se construyen todos.
 
-<img src="imagenes/2026-12-02-chunks-gizmos.jpg" width="420" alt="Los 18 chunks del hielo dibujados en verde sobre la piscina">
-<img src="imagenes/2026-12-02-chunks-piscina.jpg" width="420" alt="Piscina con la malla del hielo y la rejilla de chunks">
+<img src="imagenes/2026-11-27-chunks-gizmos.jpg" width="420" alt="Los 18 chunks del hielo dibujados en verde sobre la piscina">
+<img src="imagenes/2026-11-27-chunks-piscina.jpg" width="420" alt="Piscina con la malla del hielo y la rejilla de chunks">
 
 Apuntes de la sesión:
 
-<img src="imagenes/2026-12-02-apuntes-icechunk.jpg" width="270" alt="Apuntes: reparto en chunks y puntos de frontera compartidos">
-<img src="imagenes/2026-12-02-apuntes-dirty-points.jpg" width="270" alt="Apuntes: MarkDirtyPoints y chunks afectados por punto">
-<img src="imagenes/2026-12-02-apuntes-dirty-queue.jpg" width="270" alt="Apuntes: cola de chunks sucios y límite de 2 rebuilds por frame">
+<img src="imagenes/2026-11-27-apuntes-icechunk.jpg" width="270" alt="Apuntes: reparto en chunks y puntos de frontera compartidos">
+<img src="imagenes/2026-11-27-apuntes-dirty-points.jpg" width="270" alt="Apuntes: MarkDirtyPoints y chunks afectados por punto">
+<img src="imagenes/2026-11-27-apuntes-dirty-queue.jpg" width="270" alt="Apuntes: cola de chunks sucios y límite de 2 rebuilds por frame">
 
 ## 13 de noviembre de 2026 · AE2
 
