@@ -23,5 +23,6 @@
 **Seguimiento**
 
 - [[Planificación]]
+- [[Diario de desarrollo|Diario-de-desarrollo]]
 - [[Entrega AE2|Entrega-AE2]]
 - [[Uso de IA|Uso-de-IA]]

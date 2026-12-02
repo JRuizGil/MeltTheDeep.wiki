@@ -1,0 +1,71 @@
+# Diario de desarrollo
+
+Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
+
+## 2 de diciembre de 2026 · Hielo partido en chunks
+
+Antes, fundir un punto recalculaba la malla entera. Ahora el volumen está partido en chunks de 16×16×16 cubos y solo se rehace el que cambia. Con 40×24×40 cubos salen 3×2×3 = 18 chunks (`Mathf.CeilToInt(cubos / 16)` por eje).
+
+Los puntos de la frontera no se duplican: el punto 16 lo leen el chunk 0 y el chunk 1. Por eso, al cambiar la densidad de un punto, `MarkDirtyPoints` marca todos los chunks que lo leen: uno si está dentro, dos si está en una cara y hasta cuatro (ocho en 3D) si está en una esquina.
+
+Los chunks marcados van a una cola FIFO con una bandera `IsQueued`, así un chunk que recibe diez cambios se rehace una sola vez. Cada frame se rehacen como mucho 2 chunks, en orden de llegada, salvo al arrancar, que se construyen todos.
+
+<img src="imagenes/2026-12-02-chunks-gizmos.jpg" width="420" alt="Los 18 chunks del hielo dibujados en verde sobre la piscina">
+<img src="imagenes/2026-12-02-chunks-piscina.jpg" width="420" alt="Piscina con la malla del hielo y la rejilla de chunks">
+
+Apuntes de la sesión:
+
+<img src="imagenes/2026-12-02-apuntes-icechunk.jpg" width="270" alt="Apuntes: reparto en chunks y puntos de frontera compartidos">
+<img src="imagenes/2026-12-02-apuntes-dirty-points.jpg" width="270" alt="Apuntes: MarkDirtyPoints y chunks afectados por punto">
+<img src="imagenes/2026-12-02-apuntes-dirty-queue.jpg" width="270" alt="Apuntes: cola de chunks sucios y límite de 2 rebuilds por frame">
+
+## 13 de noviembre de 2026 · AE2
+
+Entrego la presentación y el documento de estado. Están en [[Entrega AE2|Entrega-AE2]].
+
+## 8 de noviembre de 2026 · Pruebas de un solo cubo
+
+Pruebo el marching cubes con un volumen de 2×2×2 puntos, con tres casos lanzados desde el menú contextual de `IceVolume`. Una esquina dentro da un triángulo; dos contiguas, un cuadrilátero; las ocho, nada. Todo correcto.
+
+La piscina completa da 13.256 triángulos y 39.768 vértices (aún sin compartir). El frame tarda 1,38 ms de CPU, mis scripts 0,048 ms, y no hay reservas del recolector por frame.
+
+<img src="imagenes/2026-11-08-cubo-esquina-gizmos.jpg" width="300" alt="Volumen de un cubo con la esquina (0,0,0) en rojo">
+<img src="imagenes/2026-11-08-cubo-esquina-triangulo.jpg" width="200" alt="Triángulo con una sola esquina dentro del hielo">
+<img src="imagenes/2026-11-08-cubo-dos-esquinas.jpg" width="300" alt="Dos esquinas contiguas y su cuadrilátero">
+<img src="imagenes/2026-11-08-profiler-gc.jpg" width="500" alt="Profiler con 1,38 ms de CPU y sin GC por frame">
+
+## 6 de noviembre de 2026 · Primera malla del hielo
+
+Marching cubes propio: el hielo ya sale como malla con material, normales suaves y colisión. Las tablas (las de Paul Bourke, adaptadas a mi orden de esquinas) van en `MarchingCubesTables` y el mallado en `MarchingCubesMesher`. Por cubo: leo 8 esquinas, saco el índice 0-255, interpolo cada arista activa una sola vez y monto los triángulos. También arreglé la gravedad del jugador.
+
+<img src="imagenes/2026-11-06-densidad-gizmos.jpg" width="380" alt="Puntos de densidad dibujados con gizmos">
+<img src="imagenes/2026-11-06-malla-hielo.jpg" width="380" alt="Malla del hielo con marching cubes">
+
+## 23 de octubre de 2026 · Campo de densidad
+
+Rejilla con vóxel de 0,25 m y la piscina rellena de hielo. La densidad va en un `float[]` con la superficie en 0,5; como todo pasa por métodos, cambiar luego a `NativeArray<byte>` no toca el resto. C# plano, sin Jobs ni Burst hasta que el Profiler lo pida. La vista previa marca en rojo lo que no es capa exterior. 168 KB, 1 ms en inicializar.
+
+<img src="imagenes/2026-10-23-volumen-preview-1.jpg" width="380" alt="Preview del volumen de hielo">
+<img src="imagenes/2026-10-23-volumen-preview-2.jpg" width="380" alt="Preview con lo que no es capa exterior en rojo">
+
+## 16 de octubre de 2026 · Jugador
+
+Primera persona con `CharacterController` y el Input System nuevo. Primera versión de `IceVolume` con un gizmo para ver la densidad.
+
+## 9 de octubre de 2026 · Empiezo de cero
+
+Me quedo solo con Melt the Deep y lo empiezo con código propio. Añado cuevas, minerales, FMOD y el fósil.
+
+## Problemas y soluciones
+
+| Fallo | Causa | Arreglo |
+| --- | --- | --- |
+| Huecos y triángulos sueltos | A la tabla de aristas le faltaba una fila (248 de 256) | Compruebo que las dos tablas tienen 256 casos |
+| Malla cuatro veces más grande | Interpolaba coordenadas de rejilla, no posiciones | Interpolo entre `GetLocalPosition(a)` y `(b)` |
+| Hielo oscuro, del revés | El gradiente apunta hacia dentro y el orden de índices estaba invertido | Gradiente con signo cambiado e índices al revés |
+| Más de 65.535 vértices | Formato de índices por defecto | `IndexFormat.UInt32` |
+| El jugador atravesaba el hielo | El `MeshCollider` seguía con la malla vieja | Una malla con `sharedMesh`; collider a `null` y reasignado en cada remallado |
+| Normales que no cuadraban | Lista estática en el mesher que no se vaciaba | Listas en `IceVolume`, vaciadas antes de cada `Build` |
+| Mesher atado a un singleton | `InterpolateEdge` usaba `IceVolume.Instance` | Recibe el volumen por parámetro |
+| Esfera de prueba abierta | Tocaba los bordes del volumen | Radio menos dos vóxeles |
+| Caída cada vez más rápida | La velocidad multiplicaba también la Y y la gravedad se acumulaba en el suelo | Velocidad solo en X/Z; en el suelo, Y = -2 |
