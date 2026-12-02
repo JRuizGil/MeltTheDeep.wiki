@@ -41,6 +41,12 @@ Marching cubes propio: el hielo ya sale como malla con material, normales suaves
 <img src="imagenes/2026-11-06-densidad-gizmos.jpg" width="380" alt="Puntos de densidad dibujados con gizmos">
 <img src="imagenes/2026-11-06-malla-hielo.jpg" width="380" alt="Malla del hielo con marching cubes">
 
+Apuntes de la sesión: cómo recorre el algoritmo cada cubo y saca su índice (versión 2D con 16 casos), el umbral `iso` y la interpolación en las aristas cortadas, y la normal a partir del gradiente.
+
+<img src="imagenes/2026-11-06-apuntes-marching-cubes.jpg" width="270" alt="Apuntes: Build, recorrido de los cubos, casos en 2D y normales">
+<img src="imagenes/2026-11-06-apuntes-iso-aristas.jpg" width="270" alt="Apuntes: umbral iso, aristas cortadas e interpolación con Lerp">
+<img src="imagenes/2026-11-06-apuntes-gradiente.jpg" width="270" alt="Apuntes: ComputeGradient con los vecinos y normal interpolada">
+
 ## 23 de octubre de 2026 · Campo de densidad
 
 Rejilla con vóxel de 0,25 m y la piscina rellena de hielo. La densidad va en un `float[]` con la superficie en 0,5; como todo pasa por métodos, cambiar luego a `NativeArray<byte>` no toca el resto. C# plano, sin Jobs ni Burst hasta que el Profiler lo pida. La vista previa marca en rojo lo que no es capa exterior. 168 KB, 1 ms en inicializar.
