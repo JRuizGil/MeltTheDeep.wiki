@@ -2,6 +2,20 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
+## 3 de diciembre de 2026 · El chorro ya funde
+
+`JetTool` lanza un rayo desde la cámara que solo choca con la capa `Ice` y llama a `IceVolume.Melt`. `Melt` baja la densidad en una esfera, con más fuerza en el centro que en el borde para que el cráter salga redondo, y multiplica por `Time.deltaTime` para que funda igual a 30 que a 120 fps. Nunca baja de 0 y cuenta lo que quita de verdad: cada unidad de densidad son 15,625 litros. Al terminar marca los chunks afectados una sola vez.
+
+<img src="imagenes/2026-12-03-crater-chorro.jpg" width="600" alt="Cráter abierto en el hielo con el chorro">
+
+Arreglarlo me llevó más que hacerlo:
+
+- **Grietas en las fronteras.** Con el tope de 2 chunks por frame, los vecinos se rehacían en frames distintos y quedaban a alturas distintas. Los chunks que comparten un cambio se tienen que rehacer juntos.
+- **Tirones.** Rehacerlo todo junto con chunks de 16 era demasiado. Bajo a chunks de 8 (11 veces menos cubos cada uno) y subo el tope a 27, los que puede tocar un fundido (3×3×3).
+- **Láminas de hielo flotando.** Lo que mide menos de un vóxel no se dibuja bien, así que `Melt` limpia los puntos que se quedan sin vecinos y los suma como agua.
+- **La cámara cortaba la malla.** Plano cercano a 0,05.
+- **Rendijas según el ángulo.** Un 6 % de triángulos de casos ambiguos salían girados. El material del hielo pasa a un shader que dibuja las dos caras; la luz no cambia porque sale de las normales del gradiente.
+
 ## 27 de noviembre de 2026 · Hielo partido en chunks
 
 Antes, fundir un punto recalculaba la malla entera. Ahora el volumen está partido en chunks de 16×16×16 cubos y solo se rehace el que cambia. Con 40×24×40 cubos salen 3×2×3 = 18 chunks (`Mathf.CeilToInt(cubos / 16)` por eje).
