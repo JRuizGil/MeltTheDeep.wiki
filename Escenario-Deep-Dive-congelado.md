@@ -22,6 +22,9 @@ Del Deep Dive real solo hay datos sueltos: la forma de ostra, unos 1.500 m², 60
 
 ## Distribución
 
+Los planos a escala de cada planta, la sección y la piscina por módulos están en [[Planos del nivel|Planos-del-nivel]].
+
+
 | Zona | Qué tiene |
 | --- | --- |
 | Exterior | Plaza nevada, pasarela sobre una lámina de agua helada, terrazas con cascadas congeladas y la punta de la concha caída en la nieve |

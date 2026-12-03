@@ -2,6 +2,10 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
+## 3 de diciembre de 2026 · Planos del nivel
+
+He pasado todo el entorno a planos en 2D con draw.io: emplazamiento, planta baja, entreplanta, sótano, una sección y la piscina por módulos, con leyenda y a escala de 1 m por cuadro. Están en [[Planos del nivel|Planos-del-nivel]], con el archivo editable.
+
 ## 3 de diciembre de 2026 · La forma de la piscina
 
 La piscina ya no es una caja. Cada módulo lee su forma de un `PoolModuleShape`, un ScriptableObject con la caja de 16 × 16 (o un pozo redondo) y sus nichos. Con una distancia con signo saco el hielo y, con la misma función invertida, una cáscara de roca de 1 m que no se funde. Hice los diez módulos: calle hundida, plaza y biblioteca, apartamentos, árbol, apartamento rosquilla, salón recreativo, garaje y pozo de ladrillo hasta el fondo. El suelo de roca se queda: entre módulos se baja en el ascensor. El chorro ahora funde el volumen que golpea, y la roca devuelve 0.
