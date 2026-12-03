@@ -28,7 +28,7 @@ Lo que aprendí:
 - Al bakear, la nieve que se ilumina con sondas cogía el ámbar de las luces de emergencia. La dejé solo con la luz ambiente.
 - La primera build en URP tarda unos 35 minutos por las variantes de shader; las siguientes, unos 2.
 
-## 3 de diciembre de 2026 · El chorro ya funde
+## 2 de diciembre de 2026 · El chorro ya funde
 
 `JetTool` lanza un rayo desde la cámara que solo choca con la capa `Ice` y llama a `IceVolume.Melt`. `Melt` baja la densidad en una esfera, con más fuerza en el centro que en el borde para que el cráter salga redondo, y multiplica por `Time.deltaTime` para que funda igual a 30 que a 120 fps. Nunca baja de 0 y cuenta lo que quita de verdad: cada unidad de densidad son 15,625 litros. Al terminar marca los chunks afectados una sola vez.
 
