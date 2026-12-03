@@ -34,6 +34,10 @@ Mido antes de optimizar. Los sistemas que más cuestan llevan un `ProfilerMarker
 
 Para poder comparar un cambio con el estado anterior uso escenarios fijos: la misma semilla y el mismo recorrido, de modo que la diferencia entre dos capturas viene del cambio y no del azar. Los bucles calientes no reservan memoria por fotograma: uso consultas `NonAlloc`, buffers reutilizados y nada de LINQ en `Update`. Los milisegundos de cada sistema los vuelco a un CSV para el informe, y cada captura queda anotada en el registro de medidas de [[Planificación]].
 
+### Medidas del escenario
+
+El escenario solo, con las luces bakeadas y en URP, va a 250 FPS en Medium y a 143 en Ultra en una gráfica integrada a 1080p. Su peor zona gasta 5,3 ms en Medium, dentro de los 6 ms de render. Las tablas y el método están en [[Escenario: Deep Dive congelado|Escenario-Deep-Dive-congelado]].
+
 ## Riesgos técnicos
 
 | Riesgo | Señal | Plan |

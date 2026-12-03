@@ -25,6 +25,8 @@ La tienda y el taller de paleontología son sitios físicos en la superficie, no
 
 El hielo es translúcido y se vuelve más oscuro y húmedo donde lo he fundido hace poco, con vapor donde da el chorro. Las cuevas son más oscuras que el hielo de fuera, con una luz azulada que entra por las paredes finas, y las vetas brillan un poco para que se vean de lejos. Cada mineral tiene un color propio que no se confunde con el azul del agua ni con el naranja y el rojo del calor.
 
+El edificio que rodea la piscina, sus zonas y su iluminación están en [[Escenario: Deep Dive congelado|Escenario-Deep-Dive-congelado]].
+
 Las bolitas son azules y se oscurecen al fusionarse. Los huesos tienen un tono hueso apagado que destaca contra el hielo.
 
 Los modelos de la pistola, el tanque, el ascensor, la tienda, el armazón y los huesos los hago en 3ds Max.

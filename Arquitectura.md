@@ -82,6 +82,8 @@ Cada carpeta de `Scripts` tiene su propia Assembly Definition y su espacio de no
 | `Sandbox_Caves` | Generar cuevas con cualquier semilla, ver cortes horizontales y estadísticas |
 | `Sandbox_Water` | Probar bolitas, fusión y rendimiento con cientos de ellas |
 | `Sandbox_Fossil` | Probar coger, girar, voltear y encajar huesos |
+| `DeepDiveFrozen_Test` | Solo el escenario, para revisar el arte y medir su coste |
+| `DeepDive_Piscina` | El escenario con la piscina de pruebas, el jugador y el chorro |
 
 Cada sistema difícil tiene su escena de pruebas. Así puedo trabajar en uno sin arrastrar el resto y medir su coste por separado.
 

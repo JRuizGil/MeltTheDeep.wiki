@@ -2,6 +2,18 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
+## 3 de diciembre de 2026 · Escenario y paso a URP
+
+Ya tengo el edificio que rodea la piscina: Deep Dive Dubai abandonado y helado, con la concha reconocible por fuera y todo roto por dentro. Está modelado en Blender por módulos y exportado en 12 FBX, con 44.700 triángulos y 16 materiales. Deja libre un hueco de 16 × 16 × 60 m para la piscina, que sigue siendo cosa del código. Bakeé las luces fijas, pasé el proyecto a URP en la rama `urp-migration` y junté la sandbox de la piscina con el escenario en `DeepDive_Piscina`. La probé jugando: el jugador, el hielo y el chorro funcionan dentro del edificio. Los detalles y las medidas están en [[Escenario: Deep Dive congelado|Escenario-Deep-Dive-congelado]].
+
+<img src="imagenes/2026-12-03-escenario-piscina-anden.jpg" width="600" alt="La piscina de hielo dentro del edificio">
+
+Lo que aprendí:
+
+- URP no es más rápido por sí solo. Con MSAA 4x, HDR y sombras de 4096 iba peor que Built-in en una gráfica integrada. Ajustando los perfiles pasó de 103 a 143 FPS en Ultra.
+- Al bakear, la nieve que se ilumina con sondas cogía el ámbar de las luces de emergencia. La dejé solo con la luz ambiente.
+- La primera build en URP tarda unos 35 minutos por las variantes de shader; las siguientes, unos 2.
+
 ## 3 de diciembre de 2026 · El chorro ya funde
 
 `JetTool` lanza un rayo desde la cámara que solo choca con la capa `Ice` y llama a `IceVolume.Melt`. `Melt` baja la densidad en una esfera, con más fuerza en el centro que en el borde para que el cráter salga redondo, y multiplica por `Time.deltaTime` para que funda igual a 30 que a 120 fps. Nunca baja de 0 y cuenta lo que quita de verdad: cada unidad de densidad son 15,625 litros. Al terminar marca los chunks afectados una sola vez.
