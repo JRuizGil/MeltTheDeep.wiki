@@ -196,6 +196,7 @@ El bucle del agua y el del dinero se cierran solos: el hielo fundido da bolitas,
 | `GrabController` | MonoBehaviour | Coger, mover, girar y voltear huesos |
 | `SnapValidator` | Clase estática | Decide si un hueso está bien colocado |
 | `ModuleDefinition`, `ModuleTracker` | ScriptableObject, MonoBehaviour | Datos de cada módulo y avance de su fundido |
+| `PoolModuleShape` | ScriptableObject | Forma de un módulo (caja o pozo, y sus nichos) como distancia con signo |
 | `Elevator` | MonoBehaviour | Subir y bajar entre superficie y módulos |
 | `HoseCart` | MonoBehaviour | Tanque sobre el carril, manguera y límite de movimiento |
 | `AudioService` | MonoBehaviour | Escucha eventos y lanza los sonidos de FMOD |

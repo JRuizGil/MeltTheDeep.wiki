@@ -73,6 +73,8 @@ Se sube y se baja por un ascensor central que también se puede mejorar para que
 
 ## Módulos
 
-Cada módulo es un nivel de profundidad de la piscina. Completarlo abre el de abajo y el ascensor baja un nivel más.
+Cada módulo es un nivel de profundidad de la piscina. Completarlo abre el de abajo y el ascensor baja un nivel más. El suelo de cada módulo es de roca y no se funde, así que el ascensor es la única forma de bajar.
+
+Los módulos siguen la forma del vaso real: los de arriba tienen nichos a los lados con decorados congelados (una calle hundida, apartamentos, un salón recreativo, un garaje) y los tres últimos son un pozo redondo de ladrillo. Los temas y las medidas de cada uno están en [[Escenario: Deep Dive congelado|Escenario-Deep-Dive-congelado]].
 
 Cuando a un módulo le falta un 10 % por fundir, lo que queda se ve más opaco para que sea fácil encontrarlo. Al completarlo, las paredes brillan con una animación y recibo una recompensa extra.

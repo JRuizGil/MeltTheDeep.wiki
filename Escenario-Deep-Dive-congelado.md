@@ -39,7 +39,22 @@ Del Deep Dive real solo hay datos sueltos: la forma de ostra, unos 1.500 m², 60
 
 La piscina no forma parte del escenario: la genera el código. El edificio le deja un hueco de **16 × 16 × 60 m**, centrado en el origen, desde el suelo de la sala (Y = 0) hacia abajo. Ninguna malla del escenario entra en ese volumen; lo comprueba un script tanto en Blender como en Unity.
 
-El primer módulo es un `IceVolume` de 16 × 6 × 16 en (−8, −6, −8), con el hielo a ras del suelo. Se baja por el hueco que deja la barandilla en el lado norte, que es donde irá el ascensor. Al lado quedan reservados el sitio de la pantalla de la tienda y, en el taller, el del armazón del fósil.
+El primer módulo empezó siendo un `IceVolume` de 16 × 6 × 16 en (−8, −6, −8), con el hielo a ras del suelo. Ahora cada módulo tiene la forma del vaso real (ver [[Sistema de hielo|Sistema-de-hielo]]): nichos que se abren a los lados en los siete primeros y un pozo redondo de 10 m en los tres últimos. Con los nichos y su pared de roca, cada módulo ocupa 28 × 6 × 28 m y va en (−14, −6·n, −14). El sótano del edificio queda fuera: el módulo 1 solo abre nichos hacia la fachada y hacia el este.
+
+Se baja por el hueco que deja la barandilla en el lado norte, que es donde va el ascensor. Al lado quedan reservados el sitio de la pantalla de la tienda y, en el taller, el del armazón del fósil.
+
+| Módulo | Tema | Nichos |
+| --- | --- | --- |
+| 1 | Calle hundida | Escaparates, parada de bus |
+| 2 | Plaza y biblioteca | Biblioteca, quiosco |
+| 3 | Apartamentos | Salón, cocina |
+| 4 | El árbol | Jardín |
+| 5 | Apartamento rosquilla | Apartamento |
+| 6 | Salón recreativo | Recreativas, billar y futbolín |
+| 7 | Garaje | Coche y moto, taller |
+| 8-10 | Pozo de ladrillo y fondo | Pozo redondo de 10 m, sin nichos |
+
+Los temas salen de lo que hay en el vaso real: un paseo por una ciudad hundida a 4 m, un árbol con raíces hasta 25 m, un apartamento a 28 m, el coche, la moto y las recreativas a 40 m, y un pozo de ladrillo con grafitis hasta el fondo. Aquí todo está congelado: los decorados quedan atrapados en el hielo y aparecen al fundirlo, igual que los peces.
 
 <img src="imagenes/2026-12-03-escenario-vista-jugador.jpg" width="375" alt="Vista desde el jugador al empezar"> <img src="imagenes/2026-12-03-escenario-piscina-anden.jpg" width="375" alt="La piscina desde el andén">
 

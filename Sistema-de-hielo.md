@@ -10,7 +10,7 @@ Cada módulo guarda su hielo como un campo de densidad en la CPU: un `NativeArra
 | --- | --- |
 | Tamaño de voxel | 0,25 m |
 | Tamaño de chunk | 16×16×16 voxels (4 m) |
-| Tamaño de módulo | unos 16×6×16 m, es decir, 64×24×64 voxels |
+| Tamaño de módulo | 16×6×16 m de piscina, 64×24×64 voxels; con nichos y roca, el volumen es de 28×6×28 m |
 | Puntos de densidad | 65×25×65 |
 | Memoria del campo | unos 105 KB |
 | Chunks por módulo | 4×2×4 (la segunda capa en vertical solo cubre media altura) |
@@ -22,6 +22,23 @@ A la densidad se suma un `ushort` por punto con el id de la región de cueva a l
 ### Por qué en la CPU
 
 Lo hago con Jobs y Burst en la CPU por tres razones. La primera es que puedo controlarlo y depurarlo: con un campo en un `NativeArray` puedo pintarlo en el editor, compararlo entre ejecuciones y probarlo con tests. La segunda es que las ediciones son locales, porque un chorro toca de decenas a unos pocos cientos de puntos y no hace falta lanzar un compute shader para eso. La tercera es que muestrear la densidad desde el código de juego, para saber si un objeto sigue atrapado o en qué región de cueva estoy, es una lectura directa de memoria y no pasa por una lectura de vuelta desde la GPU. Si el Profiler me demuestra que el mallado no cabe en su presupuesto, la GPU queda como optimización posterior.
+
+## La forma de cada módulo
+
+Cada módulo tiene su forma en un `PoolModuleShape`, un ScriptableObject con el tamaño de la caja (16 × 16), el radio del pozo (0 si es caja) y una lista de nichos. Cada nicho guarda su lado, ancho, fondo y altura. Los lados se guardan en ejes de Unity (±X, ±Z), no con los puntos cardinales de los planos, para no tener que traducir al leerlos.
+
+El asset no dice si un punto está dentro o fuera: devuelve una **distancia con signo** al borde de la forma, positiva dentro y negativa fuera. La caja es el `min` de las distancias de cada eje, el pozo es el radio menos la distancia al centro, la unión con los nichos es el `max` y la tapa y el suelo son otro `min`. El relleno pasa esa distancia a densidad con `0,5 + d / tamaño de vóxel`, recortado entre 0 y 1, que es el mismo truco que ya usaba con la esfera de pruebas. El borde queda suave, a un vóxel, y las paredes de los nichos salen lisas.
+
+La roca es otro volumen con el mismo componente y la misma forma, pero invertido:
+
+- Usa la distancia sin tapa, para no rellenar de roca el aire que queda sobre el hielo.
+- La separo medio vóxel del hielo, para que las dos superficies no parpadeen una sobre otra.
+- Solo es una cáscara de 1 m alrededor de la forma, así que no se mete en el sótano del edificio.
+- No se puede fundir (`meltable` a falso) y está en su propia capa, `Rock`. El chorro choca con ella, pero no le quita nada.
+
+Cada módulo tiene medio metro de roca bajo el hielo. Eso lo cierra: no se pasa al siguiente fundiendo el suelo, se baja en el ascensor cuando el módulo está completo.
+
+Cuando la cara de la caja cae justo sobre un punto de la rejilla, la densidad vale exactamente 0,5 y el marching cubes genera triángulos sin área. Si un chunk solo tiene de esos, PhysX no puede crear su collider. El mesher descarta cualquier triángulo cuya área sea prácticamente cero.
 
 ## Cuevas cerradas y densidad efectiva
 

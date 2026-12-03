@@ -2,6 +2,16 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
+## 3 de diciembre de 2026 · La forma de la piscina
+
+La piscina ya no es una caja. Cada módulo lee su forma de un `PoolModuleShape`, un ScriptableObject con la caja de 16 × 16 (o un pozo redondo) y sus nichos. Con una distancia con signo saco el hielo y, con la misma función invertida, una cáscara de roca de 1 m que no se funde. Hice los diez módulos: calle hundida, plaza y biblioteca, apartamentos, árbol, apartamento rosquilla, salón recreativo, garaje y pozo de ladrillo hasta el fondo. El suelo de roca se queda: entre módulos se baja en el ascensor. El chorro ahora funde el volumen que golpea, y la roca devuelve 0.
+
+Lo que aprendí:
+
+- Unir formas es el `max` de sus distancias y cortarlas es el `min`. Con eso, añadir un nicho es una línea.
+- La roca tiene que usar la forma sin tapa, o rellena el aire que hay encima del hielo.
+- Si la superficie cae justo en un punto de la rejilla salen triángulos sin área, y PhysX se queja al crear el collider.
+
 ## 3 de diciembre de 2026 · Escenario y paso a URP
 
 Ya tengo el edificio que rodea la piscina: Deep Dive Dubai abandonado y helado, con la concha reconocible por fuera y todo roto por dentro. Está modelado en Blender por módulos y exportado en 12 FBX, con 44.700 triángulos y 16 materiales. Deja libre un hueco de 16 × 16 × 60 m para la piscina, que sigue siendo cosa del código. Bakeé las luces fijas, pasé el proyecto a URP en la rama `urp-migration` y junté la sandbox de la piscina con el escenario en `DeepDive_Piscina`. La probé jugando: el jugador, el hielo y el chorro funcionan dentro del edificio. Los detalles y las medidas están en [[Escenario: Deep Dive congelado|Escenario-Deep-Dive-congelado]].
@@ -93,6 +103,9 @@ Me quedo solo con Melt the Deep y lo empiezo con código propio. Añado cuevas, 
 | Fallo | Causa | Arreglo |
 | --- | --- | --- |
 | Huecos y triángulos sueltos | A la tabla de aristas le faltaba una fila (248 de 256) | Compruebo que las dos tablas tienen 256 casos |
+| `[Physics.PhysX] cleaning the mesh failed` al arrancar | La cara de la piscina cae justo en un punto de la rejilla (densidad 0,5 exacta) y un chunk solo tenía triángulos sin área | El mesher descarta los triángulos con área casi cero |
+| No salía la roca | El volumen de roca no tenía su `PoolModuleShape` y `Awake` seguía aunque `Initialize` fallara | Asset asignado; `Initialize` devuelve `bool` y, si falla, el componente se desactiva |
+| El chorro avisaba con 0 litros | Al cambiar a «el volumen que golpea» se perdió la comprobación | Vuelvo a salir si no se ha quitado nada |
 | Malla cuatro veces más grande | Interpolaba coordenadas de rejilla, no posiciones | Interpolo entre `GetLocalPosition(a)` y `(b)` |
 | Hielo oscuro, del revés | El gradiente apunta hacia dentro y el orden de índices estaba invertido | Gradiente con signo cambiado e índices al revés |
 | Más de 65.535 vértices | Formato de índices por defecto | `IndexFormat.UInt32` |
