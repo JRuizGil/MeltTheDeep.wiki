@@ -34,6 +34,8 @@ Lo que aprendí:
 
 <img src="imagenes/2026-12-03-crater-chorro.jpg" width="600" alt="Cráter abierto en el hielo con el chorro">
 
+<img src="imagenes/2026-12-02-tuneles-chorro.jpg" width="600" alt="Túneles abiertos en el hielo con el chorro">
+
 Arreglarlo me llevó más que hacerlo:
 
 - **Grietas en las fronteras.** Con el tope de 2 chunks por frame, los vecinos se rehacían en frames distintos y quedaban a alturas distintas. Los chunks que comparten un cambio se tienen que rehacer juntos.
@@ -41,6 +43,15 @@ Arreglarlo me llevó más que hacerlo:
 - **Láminas de hielo flotando.** Lo que mide menos de un vóxel no se dibuja bien, así que `Melt` limpia los puntos que se quedan sin vecinos y los suma como agua.
 - **La cámara cortaba la malla.** Plano cercano a 0,05.
 - **Rendijas según el ángulo.** Un 6 % de triángulos de casos ambiguos salían girados. El material del hielo pasa a un shader que dibuja las dos caras; la luz no cambia porque sale de las normales del gradiente.
+
+Apuntes de la sesión:
+
+<img src="imagenes/2026-12-02-apuntes-melt-estructura.jpg" width="270" alt="Apuntes: estructura de Melt, del clic al Spawn, y el digOffset">
+<img src="imagenes/2026-12-02-apuntes-puntos-recorridos.jpg" width="270" alt="Apuntes: qué puntos recorre el cuadro envolvente y cuáles caen dentro de la esfera">
+<img src="imagenes/2026-12-02-apuntes-melt-pasos.jpg" width="270" alt="Apuntes: pasos de Melt (coordenadas locales, índices, Floor y Ceil) y la atenuación">
+<img src="imagenes/2026-12-02-apuntes-crater.jpg" width="270" alt="Apuntes: cómo se abre el cráter con el tiempo">
+<img src="imagenes/2026-12-02-apuntes-hielo-flotando-lag.jpg" width="270" alt="Apuntes: hielo flotando de un punto de grosor y el lag por chunks grandes">
+<img src="imagenes/2026-12-02-apuntes-chunks-culling.jpg" width="270" alt="Apuntes: chunks de 8, tope de 27 reconstrucciones y back-face culling">
 
 ## 27 de noviembre de 2026 · Hielo partido en chunks
 
