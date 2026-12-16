@@ -2,6 +2,23 @@
 
 Lo que hago en cada sesión, de lo más reciente a lo más antiguo. Los fallos y cómo los arreglé están al final.
 
+## 16 de diciembre de 2026 · Modelos y assets dentro del proyecto
+
+He metido en el proyecto todo el arte que faltaba: 25 FBX, 72 materiales y 109 texturas, más los materiales del chorro y un shader. Lo he repartido así:
+
+- `Art/Imported`: el buzo con sus animaciones, la pistola, los fósiles, el pez, las vetas de cobalto, cobre e iridio, las paredes y los carámbanos de hielo, el borde de la piscina, la estación del tanque, el banco de mejoras, el carrete de la manguera y el recolector.
+- `Art/Balneario`: la cabina del ascensor y sus props, el botín, los azulejos de los diez módulos y la interfaz.
+- `Art/VFX` y `Art/Shaders`: el núcleo del chorro, las salpicaduras, el vapor y `TiledTriplanar`, para que los azulejos no se estiren en las paredes curvas.
+
+Cada modelo tiene su carpeta con el FBX y sus materiales URP Lit al lado. La escena `DeepDive_Piscina` ya usa el ascensor nuevo.
+
+<img src="imagenes/2026-12-16-buzo-casco.jpg" width="270" alt="Casco del buzo con linterna y bandas naranjas">
+<img src="imagenes/2026-12-16-estacion-tanque.jpg" width="270" alt="Depósito azul a presión con tapón rojo y tubería">
+<img src="imagenes/2026-12-16-boquilla-chorro.jpg" width="270" alt="Boquilla de la pistola de agua">
+<img src="imagenes/2026-12-16-veta-cobalto.jpg" width="270" alt="Cristales de cobalto sobre la roca">
+<img src="imagenes/2026-12-16-veta-cobre.jpg" width="270" alt="Variante de cobre de la veta de mineral">
+<img src="imagenes/2026-12-16-ascensor-reja.jpg" width="270" alt="Esquina de la cabina del ascensor con salvavidas y semáforo">
+
 ## 3 de diciembre de 2026 · Planos del nivel
 
 He pasado todo el entorno a planos en 2D con draw.io: emplazamiento, planta baja, entreplanta, sótano, una sección y la piscina por módulos, con leyenda y a escala de 1 m por cuadro. Están en [[Planos del nivel|Planos-del-nivel]], con el archivo editable.

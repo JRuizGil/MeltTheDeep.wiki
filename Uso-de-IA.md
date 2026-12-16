@@ -13,6 +13,7 @@
 | Modelos 3D del explorador y la pistola, y el rig | Elijo el estilo y pido los cambios | Sí |
 | README del repositorio y compresión de vídeos | No | Sí |
 | Escenario Deep Dive congelado: investigación, concept art, modelos, texturas e iluminación | Elijo la referencia y el estilo, decido la distribución y lo pruebo jugando | Sí |
+| Modelos y materiales del ascensor, el botín, los props, los efectos del chorro y el shader de azulejos | Elijo el estilo, los meto en el proyecto y los pruebo jugando | Sí |
 | Scripts de editor (importar el escenario, migrar a URP, juntar escenas, medir FPS) y ajustes de URP | Reviso y pruebo | Sí, marcados con `<<hecho por IA>>` |
 
 Todo el código del juego lo escribo yo. Si algún fragmento se hace con IA, irá marcado en el archivo con `<<hecho por IA>>`, como pide la asignatura.
